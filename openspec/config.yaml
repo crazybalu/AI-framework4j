@@ -1,0 +1,67 @@
+schema: spec-driven
+
+context: |
+  项目名称：Lynx AI - 企业级智能体管理平台
+  项目描述：新一代企业级AI智能体编排与管理平台，提供从智能体创建、知识库管理、工作流编排到自然语言数据分析的完整AI解决方案。
+
+  ## 后端技术栈
+  - 核心框架：Spring Boot 3.2.6 + Java 17
+  - AI框架：LangChain4j 1.0.0-beta3（支持DashScope/OpenAI/Ollama）
+  - ORM：MyBatis-Plus 3.5.11
+  - 数据库：MySQL 8.0+（业务数据）、Redis 7.0+（缓存/会话/对话记忆）、Elasticsearch 8.14.3（向量检索+AI数据分析）
+  - 安全认证：Sa-Token 1.39.0
+  - 对象存储：MinIO（可选，用于文档与图片存储）
+  - 文档处理：Apache POI 5.2.5、Apache PDFBox 3.0.2、JodConverter 4.4.6、LibreOffice（推荐，文档转PDF实现原文定位）
+  - API文档：Knife4j 4.3.0
+  - 工具库：Lombok 1.18.30、Jackson 2.17.1、Hutool 5.8.27
+
+  ## 前端技术栈
+  - 核心框架：Vue 3.5.13 + Vite 5.4.8
+  - UI组件：Element Plus 2.8.4
+  - 路由：Vue Router 4.2.5
+  - HTTP：Axios 1.7.7
+  - 图表：ECharts 5.5.0
+  - 工作流：@vue-flow/core 1.33.5
+  - Markdown：Marked 11.1.1 + Highlight.js 11.9.0
+
+  ## 核心业务模块
+  - 智能体管理：零代码创建AI助手，模型配置、Prompt工程、工具和知识库绑定
+  - 对话服务：流式输出（SSE）、分布式记忆（Redis）、RAG自动增强、Function Calling集成
+  - 知识库管理：多格式文档支持、智能分块、混合检索（向量+关键词）、重排序优化
+  - AI数据分析：自然语言转SQL/DSL，支持MySQL和Elasticsearch，四层安全防护
+  - 工作流引擎：拖拽式节点编排，支持LLM/条件/循环/工具/变量/定时/结束节点
+  - 数据源管理：统一管理MySQL/Elasticsearch连接，连接测试、安全加密
+  - Token统计：多维度（时间/功能/模型）Token消耗统计与成本分析
+  - 智能大屏：核心指标、Token趋势、分布统计、排行榜、系统状态监控
+
+  ## 项目结构
+  - lynx-ai-parent/lynx-ai-common/ - 公共模块（entity/dto/vo/mapper/enums）
+  - lynx-ai-parent/lynx-ai-web/ - Web模块（controller/service/engine/store/config/util）
+  - lynx-ai-ui/ - 前端Vue3项目（api/components/styles/utils）
+
+  ## 编码规范
+  - 代码注释使用中文
+  - 函数级注释必须补充，超过50行的函数需在判断逻辑节点补充注释
+  - 以代码逻辑为主，行级/方法级注释只做参考
+  - 确保每次代码变更不会破坏现有功能，且尽可能保持最小的改动
+  - 命令方法仅需使用PowerShell（Windows环境）
+
+  ## API路径规范
+  - 智能体管理：/api/agent/**
+  - 对话服务：/api/chat/**
+  - 知识库管理：/api/knowledge-library/**
+  - 工作流管理：/api/workflow/**
+  - AI数据分析：/api/data-analysis/**
+  - 数据源管理：/api/datasource/**
+  - Token统计：/api/token-usage/**
+
+rules:
+  proposal:
+    - 提案需包含"非目标（Non-goals）"部分，明确不涉及的范围
+    - 提案需说明对现有模块的影响范围
+    - 安全相关变更需在提案中明确标注安全影响评估
+  tasks:
+    - 任务拆分粒度适中，每个任务应可独立验证
+    - 涉及数据库变更的任务需包含SQL迁移脚本
+    - 前后端联调任务需同时包含API接口定义和前端调用
+    - AI相关任务需考虑Token消耗和成本影响
