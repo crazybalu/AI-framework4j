@@ -11,7 +11,7 @@ import com.laomao.agent.model.DashScopeRerankModel;
 import com.laomao.agent.model.RerankModel;
 import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.util.JsonUtils;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatLanguageModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.ollama.OllamaChatModel;
@@ -47,7 +47,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     private final StringRedisTemplate redisTemplate;
 
     @Override
-    public ChatLanguageModel createChatModel(Long configId) {
+    public ChatModel createChatModel(Long configId) {
         ModelConfig config = this.getById(configId);
         if (config == null || !config.getEnabled()) {
             throw new BusinessException(ErrorCode.MODEL_NOT_FOUND, "模型配置不存在或未启用");
@@ -355,7 +355,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 根据配置创建聊天模型
      */
-    private ChatLanguageModel createChatModelFromConfig(ModelConfig config) {
+    private ChatModel createChatModelFromConfig(ModelConfig config) {
         String provider = config.getProvider().toLowerCase();
 
         switch (provider) {
@@ -391,7 +391,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建 OpenAI 聊天模型
      */
-    private ChatLanguageModel createOpenAiChatModel(ModelConfig config) {
+    private ChatModel createOpenAiChatModel(ModelConfig config) {
         OpenAiChatModel.OpenAiChatModelBuilder builder = OpenAiChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName());
@@ -439,7 +439,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建 Ollama 聊天模型
      */
-    private ChatLanguageModel createOllamaChatModel(ModelConfig config) {
+    private ChatModel createOllamaChatModel(ModelConfig config) {
         OllamaChatModel.OllamaChatModelBuilder builder = OllamaChatModel.builder()
                 .modelName(config.getModelName());
 
@@ -479,7 +479,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建通义千问聊天模型（使用OpenAI兼容模式）
      */
-    private ChatLanguageModel createDashscopeChatModel(ModelConfig config) {
+    private ChatModel createDashscopeChatModel(ModelConfig config) {
         OpenAiChatModel.OpenAiChatModelBuilder builder = OpenAiChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName())
