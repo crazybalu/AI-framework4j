@@ -6,7 +6,7 @@ import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.service.chat.IntentRecognitionService;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -140,7 +140,7 @@ public class IntentRecognitionServiceImpl implements IntentRecognitionService {
      * 使用LLM进行意图识别
      */
     private IntentResult recognizeWithLLM(String userMessage, Agent agent) {
-        ChatLanguageModel chatModel = getChatModel();
+        ChatModel chatModel = getChatModel();
         if (chatModel == null) {
             return IntentResult.knowledgeQA(userMessage, 0.6, Map.of("question", userMessage));
         }
@@ -261,7 +261,7 @@ public class IntentRecognitionServiceImpl implements IntentRecognitionService {
     /**
      * 获取聊天模型
      */
-    private ChatLanguageModel getChatModel() {
+    private ChatModel getChatModel() {
         try {
             ModelConfig config = modelConfigService.getDefaultChatConfig();
             if (config == null) {

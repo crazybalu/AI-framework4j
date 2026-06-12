@@ -6,7 +6,7 @@ import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.service.chat.SelfRagService;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.rag.content.Content;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,7 +44,7 @@ public class SelfRagServiceImpl implements SelfRagService {
     @Override
     public double verifyRelevance(Content content, String query) {
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 log.warn("⚠️ 无法获取LLM模型，使用默认相关性评分");
                 return estimateRelevanceByKeyword(content.textSegment().text(), query);
@@ -155,7 +155,7 @@ public class SelfRagServiceImpl implements SelfRagService {
         }
 
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 // 无法获取模型，简单判断：有内容就认为可以回答
                 return !contents.isEmpty();
@@ -246,7 +246,7 @@ public class SelfRagServiceImpl implements SelfRagService {
     /**
      * 获取聊天模型
      */
-    private ChatLanguageModel getChatModel() {
+    private ChatModel getChatModel() {
         try {
             ModelConfig config = modelConfigService.getDefaultChatConfig();
             if (config == null) {

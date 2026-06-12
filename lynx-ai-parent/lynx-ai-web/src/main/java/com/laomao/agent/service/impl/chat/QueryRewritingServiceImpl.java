@@ -6,7 +6,7 @@ import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.service.chat.QueryRewritingService;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -49,7 +49,7 @@ public class QueryRewritingServiceImpl implements QueryRewritingService {
         }
 
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 log.warn("⚠️ 无法获取LLM模型，跳过查询改写");
                 return originalQuery;
@@ -105,7 +105,7 @@ public class QueryRewritingServiceImpl implements QueryRewritingService {
         }
 
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 return List.of(originalQuery);
             }
@@ -159,7 +159,7 @@ public class QueryRewritingServiceImpl implements QueryRewritingService {
     @Override
     public String generateHypotheticalDocument(String originalQuery, Agent agent) {
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 return null;
             }
@@ -217,7 +217,7 @@ public class QueryRewritingServiceImpl implements QueryRewritingService {
     /**
      * 获取聊天模型
      */
-    private ChatLanguageModel getChatModel() {
+    private ChatModel getChatModel() {
         try {
             ModelConfig config = modelConfigService.getDefaultChatConfig();
             if (config == null) {

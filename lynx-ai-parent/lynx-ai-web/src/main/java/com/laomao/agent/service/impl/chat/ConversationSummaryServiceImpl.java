@@ -7,7 +7,7 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -57,7 +57,7 @@ public class ConversationSummaryServiceImpl implements ConversationSummaryServic
         }
 
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 log.warn("⚠️ 无法获取LLM模型，使用简单摘要");
                 return generateSimpleSummary(messages);
@@ -157,7 +157,7 @@ public class ConversationSummaryServiceImpl implements ConversationSummaryServic
         }
 
         try {
-            ChatLanguageModel chatModel = getChatModel();
+            ChatModel chatModel = getChatModel();
             if (chatModel == null) {
                 // 简单拼接
                 String newPart = generateSimpleSummary(newMessages);
@@ -263,7 +263,7 @@ public class ConversationSummaryServiceImpl implements ConversationSummaryServic
     /**
      * 获取聊天模型
      */
-    private ChatLanguageModel getChatModel() {
+    private ChatModel getChatModel() {
         try {
             ModelConfig config = modelConfigService.getDefaultChatConfig();
             if (config == null) {
