@@ -21,7 +21,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-boot.version>3.2.6</spring-boot.version>
         <knife4j.version>4.3.0</knife4j.version>
-        <langchain4j.version>1.0.0-beta3</langchain4j.version>
+        <langchain4j.version>1.13.0</langchain4j.version>
+        <langchain4j-community.version>1.13.0-beta23</langchain4j-community.version>
         <mybatis-plus.version>3.5.11</mybatis-plus.version>
         <sa-token.version>1.39.0</sa-token.version>
         <poi.version>5.2.5</poi.version>
@@ -51,7 +52,7 @@
             <dependency>
                 <groupId>dev.langchain4j</groupId>
                 <artifactId>langchain4j-community-bom</artifactId>
-                <version>${langchain4j.version}</version>
+                <version>${langchain4j-community.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
