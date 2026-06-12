@@ -3,7 +3,7 @@ package com.laomao.agent.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.laomao.agent.entity.ModelConfig;
 import com.laomao.agent.model.RerankModel;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.StreamingChatLanguageModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 
@@ -19,7 +19,7 @@ public interface ModelConfigService extends IService<ModelConfig> {
     /**
      * 根据配置ID创建聊天模型
      */
-    ChatLanguageModel createChatModel(Long configId);
+    ChatModel createChatModel(Long configId);
 
     /**
      * 根据配置ID创建流式聊天模型
