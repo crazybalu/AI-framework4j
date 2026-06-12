@@ -9,7 +9,7 @@ import com.laomao.agent.engine.workflow.WorkflowNode;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -66,7 +66,7 @@ public class QuestionNodeExecutor implements NodeExecutor {
                 return NodeResult.fail("无法获取默认LLM模型配置");
             }
 
-            ChatLanguageModel chatModel = modelConfigService.createChatModel(defaultConfig.getId());
+            ChatModel chatModel = modelConfigService.createChatModel(defaultConfig.getId());
             if (chatModel == null) {
                 return NodeResult.fail("无法创建LLM模型");
             }
@@ -129,7 +129,7 @@ public class QuestionNodeExecutor implements NodeExecutor {
     /**
      * 回答问题（返回ChatResponse以获取token统计）
      */
-    private ChatResponse answerQuestionWithResponse(ChatLanguageModel chatModel, String context, String question) {
+    private ChatResponse answerQuestionWithResponse(ChatModel chatModel, String context, String question) {
         String systemPrompt = "你是一个智能问答助手。请根据提供的上下文信息回答用户问题。\n\n" +
                 "注意事项:\n" +
                 "- 只使用上下文中的信息来回答\n" +
@@ -147,7 +147,7 @@ public class QuestionNodeExecutor implements NodeExecutor {
     /**
      * 生成问题（返回ChatResponse以获取token统计）
      */
-    private ChatResponse generateQuestionsWithResponse(ChatLanguageModel chatModel, String context, int count) {
+    private ChatResponse generateQuestionsWithResponse(ChatModel chatModel, String context, int count) {
         String systemPrompt = "你是一个问题生成助手。请根据提供的文本内容，生成 " + count + " 个有价值的问题。\n\n" +
                 "要求:\n" +
                 "- 问题应该能够从文本中找到答案\n" +

@@ -9,7 +9,7 @@ import com.laomao.agent.engine.workflow.WorkflowNode;
 import dev.langchain4j.data.message.ChatMessage;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -84,7 +84,7 @@ public class AgentNodeExecutor extends BaseNodeExecutor {
             }
 
             // 创建模型
-            ChatLanguageModel chatModel = modelConfigService.createChatModel(defaultConfig.getId());
+            ChatModel chatModel = modelConfigService.createChatModel(defaultConfig.getId());
             if (chatModel == null) {
                 return NodeResult.fail("无法创建LLM模型");
             }
