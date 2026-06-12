@@ -5,7 +5,7 @@ import com.laomao.agent.dto.PromptGenerateRequest;
 import com.laomao.agent.dto.PromptGenerateResponse;
 import com.laomao.agent.entity.ModelConfig;
 import com.laomao.agent.service.ModelConfigService;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import dev.langchain4j.data.message.ChatMessage;
@@ -92,7 +92,7 @@ public class PromptGeneratorController {
                 log.info("使用默认聊天模型: {} ({})", modelConfig.getName(), modelConfig.getModelName());
             }
 
-            StreamingChatLanguageModel streamingModel = modelConfigService.createStreamingChatModel(modelConfig.getId());
+            StreamingChatModel streamingModel = modelConfigService.createStreamingChatModel(modelConfig.getId());
 
             // 检查模型创建
             if (streamingModel == null) {

@@ -24,7 +24,7 @@ import com.laomao.agent.store.RedisChatMemoryStore;
 
 import dev.langchain4j.data.message.*;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import dev.langchain4j.rag.content.Content;
@@ -421,7 +421,7 @@ public class DynamicChatServiceImpl implements DynamicChatService {
                     : chatModelConfig.getTemperature();
             Integer maxTokens = agent.getMaxTokens() != null ? agent.getMaxTokens() : chatModelConfig.getMaxTokens();
 
-            StreamingChatLanguageModel chatModel = modelConfigService.createStreamingChatModel(
+            StreamingChatModel chatModel = modelConfigService.createStreamingChatModel(
                     chatModelConfig.getId(), temperature, maxTokens);
 
             log.info("🤖 使用对话模型: {} ({}), temperature: {}, maxTokens: {}",
