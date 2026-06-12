@@ -6,8 +6,8 @@ import com.laomao.agent.exception.ErrorCode;
 import com.laomao.agent.service.LLMService;
 import com.laomao.agent.service.ModelConfigService;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.model.chat.ChatLanguageModel;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,7 @@ import java.util.function.Consumer;
  * 
  * <p>核心功能：</p>
  * <ul>
- *     <li>封装LangChain4j的ChatLanguageModel调用</li>
+ *     <li>封装LangChain4j的ChatModel调用</li>
  *     <li>提供统一的LLM生成接口</li>
  *     <li>支持默认模型和指定模型两种调用方式</li>
  *     <li>集成性能监控和错误处理</li>
@@ -72,7 +72,7 @@ public class LLMServiceImpl implements LLMService {
      * <p>主要流程：</p>
      * <ol>
      *     <li>校验prompt参数</li>
-     *     <li>创建ChatLanguageModel实例</li>
+     *     <li>创建ChatModel实例</li>
      *     <li>调用模型生成响应</li>
      *     <li>记录性能指标和日志</li>
      * </ol>
@@ -96,7 +96,7 @@ public class LLMServiceImpl implements LLMService {
             
             // 2. 创建模型实例
             stopWatch.start("创建模型");
-            ChatLanguageModel model = modelConfigService.createChatModel(modelConfigId);
+            ChatModel model = modelConfigService.createChatModel(modelConfigId);
             stopWatch.stop();
             
             if (model == null) {
@@ -158,7 +158,7 @@ public class LLMServiceImpl implements LLMService {
                     config.getModelName(), prompt.length());
             
             // 3. 创建流式模型实例（增加 maxTokens 到 8000，确保能生成完整的 XML）
-            StreamingChatLanguageModel streamingModel = 
+            StreamingChatModel streamingModel = 
                     modelConfigService.createStreamingChatModel(config.getId(), null, 8000);
             
             if (streamingModel == null) {
