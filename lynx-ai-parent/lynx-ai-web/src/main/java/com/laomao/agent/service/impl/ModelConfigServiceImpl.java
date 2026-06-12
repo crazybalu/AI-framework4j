@@ -12,7 +12,7 @@ import com.laomao.agent.model.RerankModel;
 import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.util.JsonUtils;
 import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.ollama.OllamaChatModel;
 import dev.langchain4j.model.ollama.OllamaStreamingChatModel;
@@ -57,12 +57,12 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     }
 
     @Override
-    public StreamingChatLanguageModel createStreamingChatModel(Long configId) {
+    public StreamingChatModel createStreamingChatModel(Long configId) {
         return createStreamingChatModel(configId, null, null);
     }
 
     @Override
-    public StreamingChatLanguageModel createStreamingChatModel(Long configId, Double temperature, Integer maxTokens) {
+    public StreamingChatModel createStreamingChatModel(Long configId, Double temperature, Integer maxTokens) {
         ModelConfig config = this.getById(configId);
         if (config == null || !config.getEnabled()) {
             throw new BusinessException(ErrorCode.MODEL_NOT_FOUND, "模型配置不存在或未启用");
@@ -373,7 +373,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 根据配置创建流式聊天模型
      */
-    private StreamingChatLanguageModel createStreamingChatModelFromConfig(ModelConfig config) {
+    private StreamingChatModel createStreamingChatModelFromConfig(ModelConfig config) {
         String provider = config.getProvider().toLowerCase();
 
         switch (provider) {
@@ -415,7 +415,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建 OpenAI 流式聊天模型
      */
-    private StreamingChatLanguageModel createOpenAiStreamingChatModel(ModelConfig config) {
+    private StreamingChatModel createOpenAiStreamingChatModel(ModelConfig config) {
         OpenAiStreamingChatModel.OpenAiStreamingChatModelBuilder builder = OpenAiStreamingChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName());
@@ -459,7 +459,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建 Ollama 流式聊天模型
      */
-    private StreamingChatLanguageModel createOllamaStreamingChatModel(ModelConfig config) {
+    private StreamingChatModel createOllamaStreamingChatModel(ModelConfig config) {
         OllamaStreamingChatModel.OllamaStreamingChatModelBuilder builder = OllamaStreamingChatModel.builder()
                 .modelName(config.getModelName());
 
@@ -501,7 +501,7 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
     /**
      * 创建通义千问流式聊天模型（使用OpenAI兼容模式）
      */
-    private StreamingChatLanguageModel createDashscopeStreamingChatModel(ModelConfig config) {
+    private StreamingChatModel createDashscopeStreamingChatModel(ModelConfig config) {
         OpenAiStreamingChatModel.OpenAiStreamingChatModelBuilder builder = OpenAiStreamingChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName())

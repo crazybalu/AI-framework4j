@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.laomao.agent.entity.ModelConfig;
 import com.laomao.agent.model.RerankModel;
 import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 
 /**
@@ -24,7 +24,7 @@ public interface ModelConfigService extends IService<ModelConfig> {
     /**
      * 根据配置ID创建流式聊天模型
      */
-    StreamingChatLanguageModel createStreamingChatModel(Long configId);
+    StreamingChatModel createStreamingChatModel(Long configId);
 
     /**
      * 根据配置ID创建流式聊天模型（支持覆盖参数）
@@ -32,7 +32,7 @@ public interface ModelConfigService extends IService<ModelConfig> {
      * @param temperature 温度参数（null则使用配置中的值）
      * @param maxTokens 最大token数（null则使用配置中的值）
      */
-    StreamingChatLanguageModel createStreamingChatModel(Long configId, Double temperature, Integer maxTokens);
+    StreamingChatModel createStreamingChatModel(Long configId, Double temperature, Integer maxTokens);
 
     /**
      * 根据配置ID创建 Embedding 模型
