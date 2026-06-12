@@ -6,7 +6,7 @@ import java.util.List;
  * Rerank 模型接口
  * 
  * <p>用于对检索结果进行重排序，提升相关性排序准确度。
- * 类似于 LangChain4j 的 ChatLanguageModel 和 EmbeddingModel 接口。</p>
+ * 类似于 LangChain4j 的 ChatModel 和 EmbeddingModel 接口。</p>
  * 
  * @author laomao
  * @since 2025-01-22

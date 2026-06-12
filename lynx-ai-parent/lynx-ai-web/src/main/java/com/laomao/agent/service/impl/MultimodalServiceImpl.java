@@ -4,7 +4,7 @@ import com.laomao.agent.entity.ModelConfig;
 import com.laomao.agent.service.ModelConfigService;
 import com.laomao.agent.service.MultimodalService;
 import dev.langchain4j.data.message.*;
-import dev.langchain4j.model.chat.ChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.community.model.dashscope.QwenChatModel;
 import lombok.extern.slf4j.Slf4j;
@@ -68,7 +68,7 @@ public class MultimodalServiceImpl implements MultimodalService {
                 prompt = getDefaultPrompt();
             }
 
-            ChatLanguageModel model = createMultimodalModel(config);
+            ChatModel model = createMultimodalModel(config);
             if (model == null) {
                 log.error("不支持的模型提供商: {}", config.getProvider());
                 return "不支持的模型提供商";
@@ -124,7 +124,7 @@ public class MultimodalServiceImpl implements MultimodalService {
                 prompt = getDefaultPrompt();
             }
 
-            ChatLanguageModel model = createMultimodalModel(config);
+            ChatModel model = createMultimodalModel(config);
             if (model == null) {
                 log.warn("不支持的模型提供商: {}", config.getProvider());
                 return null;
@@ -197,7 +197,7 @@ public class MultimodalServiceImpl implements MultimodalService {
                 "用中文回答，尽可能详细和全面，以便用户通过关键词搜索时能够匹配到这张图片。";
     }
 
-    private ChatLanguageModel createMultimodalModel(ModelConfig config) {
+    private ChatModel createMultimodalModel(ModelConfig config) {
         String provider = config.getProvider().toLowerCase();
 
         try {
