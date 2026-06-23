@@ -480,10 +480,13 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
      * 创建通义千问聊天模型（使用OpenAI兼容模式）
      */
     private ChatModel createDashscopeChatModel(ModelConfig config) {
+        String baseUrl = (config.getBaseUrl() != null && !config.getBaseUrl().isEmpty())
+                ? config.getBaseUrl()
+                : "https://dashscope.aliyuncs.com/compatible-mode/v1";
         OpenAiChatModel.OpenAiChatModelBuilder builder = OpenAiChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName())
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1");
+                .baseUrl(baseUrl);
 
         if (config.getTemperature() != null) {
             builder.temperature(config.getTemperature());
@@ -502,10 +505,13 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
      * 创建通义千问流式聊天模型（使用OpenAI兼容模式）
      */
     private StreamingChatModel createDashscopeStreamingChatModel(ModelConfig config) {
+        String baseUrl = (config.getBaseUrl() != null && !config.getBaseUrl().isEmpty())
+                ? config.getBaseUrl()
+                : "https://dashscope.aliyuncs.com/compatible-mode/v1";
         OpenAiStreamingChatModel.OpenAiStreamingChatModelBuilder builder = OpenAiStreamingChatModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName())
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1");
+                .baseUrl(baseUrl);
 
         if (config.getTemperature() != null) {
             builder.temperature(config.getTemperature());
@@ -577,11 +583,13 @@ public class ModelConfigServiceImpl extends ServiceImpl<ModelConfigMapper, Model
      * 创建通义千问 Embedding 模型（使用OpenAI兼容模式）
      */
     private EmbeddingModel createDashscopeEmbeddingModel(ModelConfig config) {
-        // 通义千问使用OpenAI兼容模式的Embedding API
+        String baseUrl = (config.getBaseUrl() != null && !config.getBaseUrl().isEmpty())
+                ? config.getBaseUrl()
+                : "https://dashscope.aliyuncs.com/compatible-mode/v1";
         OpenAiEmbeddingModel.OpenAiEmbeddingModelBuilder builder = OpenAiEmbeddingModel.builder()
                 .apiKey(config.getApiKey())
                 .modelName(config.getModelName())
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1");
+                .baseUrl(baseUrl);
 
         if (config.getTimeout() != null) {
             builder.timeout(Duration.ofSeconds(config.getTimeout()));

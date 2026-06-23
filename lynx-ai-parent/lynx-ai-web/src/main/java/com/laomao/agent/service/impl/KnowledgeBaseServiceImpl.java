@@ -18,6 +18,7 @@ import com.laomao.agent.dto.RetrievalTestResult;
 import com.laomao.agent.entity.KnowledgeConfig;
 import com.laomao.agent.entity.KnowledgeLibraryConfig;
 import com.laomao.agent.util.DocumentToPdfConverter;
+import com.laomao.agent.util.TextProcessingUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
@@ -43,7 +44,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -694,7 +694,7 @@ public class KnowledgeBaseServiceImpl extends ServiceImpl<KnowledgeBaseMapper, K
             knowledge.setParseMethod("Text");
 
             // 读取文件内容
-            String fullContent = Files.readString(tempFile, StandardCharsets.UTF_8);
+            String fullContent = TextProcessingUtils.readFileWithCharsetFallback(tempFile);
 
             // 解析文档
             DocumentParser parser = new TextDocumentParser();
@@ -1959,7 +1959,7 @@ public class KnowledgeBaseServiceImpl extends ServiceImpl<KnowledgeBaseMapper, K
         Path tempFile = downloadToTempFile(knowledge.getFilePath(), "." + knowledge.getFileType());
         try {
             // 读取文本
-            String rawText = Files.readString(tempFile, StandardCharsets.UTF_8);
+            String rawText = TextProcessingUtils.readFileWithCharsetFallback(tempFile);
             log.info("原始文本长度: {} 字符", rawText.length());
 
             // 应用预处理

@@ -1,5 +1,10 @@
 package com.laomao.agent.util;
 
+import java.nio.charset.Charset;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -187,5 +192,82 @@ public final class TextProcessingUtils {
         }
 
         return false;
+    }
+
+    /**
+     * 以编码容错方式读取文本文件内容
+     *
+     * <p>依次尝试 UTF-8、GBK 严格解码，若均失败则使用 UTF-8 并替换非法字节，
+     * 避免 {@code MalformedInputException} 导致知识库处理中断。</p>
+     *
+     * @param filePath 文件路径
+     * @return 文件文本内容
+     * @throws java.io.IOException 读取文件时发生 I/O 错误
+     */
+    public static String readFileWithCharsetFallback(Path filePath) throws java.io.IOException {
+        byte[] bytes = Files.readAllBytes(filePath);
+
+        // 第一次尝试：UTF-8 严格解码
+        if (isValidEncoding(bytes, StandardCharsets.UTF_8)) {
+            return new String(bytes, StandardCharsets.UTF_8);
+        }
+
+        // 第二次尝试：GBK 解码（中文 Windows 常见编码）
+        Charset gbk = Charset.forName("GBK");
+        String gbkText = new String(bytes, gbk);
+        if (!containsMojibake(gbkText)) {
+            return gbkText;
+        }
+
+        // 最终兜底：UTF-8 替换非法字节
+        return new String(bytes, StandardCharsets.UTF_8);
+    }
+
+    /**
+     * 检测字节数组是否能被指定字符集正确解码
+     *
+     * <p>使用 {@link CodingErrorAction#REPORT} 模式，遇到非法字节立即报告失败。</p>
+     *
+     * @param bytes 原始字节数组
+     * @param charset 目标字符集
+     * @return 是否能被正确解码
+     */
+    private static boolean isValidEncoding(byte[] bytes, Charset charset) {
+        try {
+            charset.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(bytes));
+            return true;
+        } catch (java.nio.charset.CharacterCodingException e) {
+            return false;
+        }
+    }
+
+    /**
+     * 检测文本是否包含乱码特征
+     *
+     * <p>通过检测替换字符（U+FFFD）和异常控制字符来判断解码结果是否可信。</p>
+     *
+     * @param text 待检测文本
+     * @return 是否包含乱码特征
+     */
+    private static boolean containsMojibake(String text) {
+        if (text == null || text.isEmpty()) {
+            return false;
+        }
+        // 检测 Unicode 替换字符
+        if (text.indexOf('\uFFFD') >= 0) {
+            return true;
+        }
+        // 检测异常高频的控制字符（非正常文本中不应大量出现）
+        int controlCount = 0;
+        for (int i = 0; i < Math.min(text.length(), 500); i++) {
+            char c = text.charAt(i);
+            if (c < 0x20 && c != '\n' && c != '\r' && c != '\t') {
+                controlCount++;
+            }
+        }
+        return controlCount > 5;
     }
 }

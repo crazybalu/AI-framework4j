@@ -30,10 +30,10 @@
 
 ### 核心框架
 ```xml
-Spring Boot         3.2.6       # 企业级应用框架
-Spring Web MVC      3.2.6       # Web层框架
-Spring Data Redis   3.2.6       # Redis集成
-LangChain4j         1.0.0-beta3 # AI应用开发框架
+Spring Boot         3.4.1       # 企业级应用框架
+Spring Web MVC      3.4.1       # Web层框架
+Spring Data Redis   3.4.1       # Redis集成
+LangChain4j         1.13.0      # AI应用开发框架
 ```
 
 ### 数据存储
@@ -47,9 +47,9 @@ MinIO               latest      # 对象存储（文档与图片）
 
 ### AI相关
 ```xml
-LangChain4j-DashScope  1.0.0-beta3  # 阿里百炼（通义千问）
-LangChain4j-OpenAI     1.0.0-beta3  # OpenAI GPT系列
-LangChain4j-Ollama     1.0.0-beta3  # Ollama本地模型
+LangChain4j-DashScope  1.13.0  # 阿里百炼（通义千问）
+LangChain4j-OpenAI     1.13.0  # OpenAI GPT系列
+LangChain4j-Ollama     1.13.0  # Ollama本地模型
 ```
 
 ### 文档处理

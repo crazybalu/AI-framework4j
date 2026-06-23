@@ -5,8 +5,8 @@ context: |
   项目描述：新一代企业级AI智能体编排与管理平台，提供从智能体创建、知识库管理、工作流编排到自然语言数据分析的完整AI解决方案。
 
   ## 后端技术栈
-  - 核心框架：Spring Boot 3.2.6 + Java 17
-  - AI框架：LangChain4j 1.0.0-beta3（支持DashScope/OpenAI/Ollama）
+  - 核心框架：Spring Boot 3.4.1 + Java 17
+  - AI框架：LangChain4j 1.13.0（支持DashScope/OpenAI/Ollama）
   - ORM：MyBatis-Plus 3.5.11
   - 数据库：MySQL 8.0+（业务数据）、Redis 7.0+（缓存/会话/对话记忆）、Elasticsearch 8.14.3（向量检索+AI数据分析）
   - 安全认证：Sa-Token 1.39.0
